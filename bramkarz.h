@@ -16,10 +16,10 @@ class Bramkarz : public Zawodnik {
         int getRefleks() const;
         void setRefleks(int refleks);
 
-        double obliczWartoscRynkowa() const;
-        double obliczOceneMeczowa() const;
+        double obliczWartoscRynkowa() const override;
+        double obliczOceneMeczowa() const override;
 
-        void wypisz() const;
+        void wypisz() const override;
 };
 
 #endif

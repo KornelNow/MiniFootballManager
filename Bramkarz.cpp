@@ -20,5 +20,5 @@ double Bramkarz::obliczOceneMeczowa() const {
 
 void Bramkarz::wypisz() const {
     Zawodnik::wypisz();
-    cout << "Pozycja: bramkarz, refleks: " << refleks << endl;
+    cout << "   Pozycja: bramkarz, refleks: " << refleks << endl;
 }
