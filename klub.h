@@ -38,6 +38,8 @@ public:
     Zawodnik* getZawodnik(int indeks) const;
     bool maZawodnika(const Zawodnik& z) const;
     void sortujPoOcenie();
+
+    double obliczSileDruzyny() const;
 };
 
 #endif

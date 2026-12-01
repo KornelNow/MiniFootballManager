@@ -37,6 +37,8 @@ public:
     void kupOdWolnych(Klub& kupujacy, const string& nazwisko, int nowyNumer);
     void kupOdKlubu(Klub& kupujacy, Klub& sprzedajacy, int numer, int nowyNumer);
     void sprzedajKlubowi(Klub& sprzedajacy, Klub& kupujacy, int numer, int nowyNumer);
+
+    void symulujMecz(Klub& gospodarz, Klub& gosc);
 };
 
 #endif

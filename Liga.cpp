@@ -1,7 +1,7 @@
 #include "liga.h"
 #include "wyjatki.h"
 #include <iostream>
-
+#include <cstdlib>
 using namespace std;
 
 Liga::Liga() {}
@@ -116,4 +116,52 @@ void Liga::przenies(Klub& zrodlo, Klub& cel, int numer, int nowyNumer, double mn
     cel.setBudzet(cel.getBudzet() - cena);
     zrodlo.setBudzet(zrodlo.getBudzet() + cena);
     cel.dodajZawodnika(z);
+}
+
+void Liga::symulujMecz(Klub& gospodarz, Klub& gosc) {
+    if (gospodarz.getLiczbaZawodnikow() == 0) {
+        throw ZaMalySkladException(gospodarz.getNazwa(), 1);
+    }
+    if (gosc.getLiczbaZawodnikow() == 0) {
+        throw ZaMalySkladException(gosc.getNazwa(), 1);
+    }
+
+    double silaGosp = gospodarz.obliczSileDruzyny();
+    double silaGosc = gosc.obliczSileDruzyny();
+    double sumaSil = silaGosp + silaGosc;
+
+    int goleGosp = 0;
+    int goleGosc = 0;
+    int liczbaAkcji = 5 + (rand() % 4); // od 5 do 8 akcji w meczu
+
+    for (int i = 0; i < liczbaAkcji; i++) {
+        double losAtaku = ((double)rand() / RAND_MAX) * sumaSil;
+        bool atakujeGosp = (losAtaku < silaGosp);
+
+        double roznica = atakujeGosp ? (silaGosp - silaGosc) : (silaGosc - silaGosp);
+        int szansaNaGola = 25 + (int)(roznica * 1.5);
+        if (szansaNaGola < 8) szansaNaGola = 8;
+        if (szansaNaGola > 65) szansaNaGola = 65;
+
+        if ((rand() % 100) < szansaNaGola) {
+            if (atakujeGosp) goleGosp++;
+            else goleGosc++;
+        }
+    }
+
+    cout << "\n=== WYNIK MECZU ===\n";
+    cout << gospodarz.getNazwa() << " " << goleGosp << " : " << goleGosc << " " << gosc.getNazwa() << "\n";
+    cout << "(Sila: " << (int)silaGosp << " vs " << (int)silaGosc << ")\n";
+
+    if (goleGosp > goleGosc) {
+        gospodarz.setBudzet(gospodarz.getBudzet() + 500000);
+        cout << "Wygral " << gospodarz.getNazwa() << " (+500 000 EUR)\n";
+    } else if (goleGosc > goleGosp) {
+        gosc.setBudzet(gosc.getBudzet() + 500000);
+        cout << "Wygral " << gosc.getNazwa() << " (+500 000 EUR)\n";
+    } else {
+        gospodarz.setBudzet(gospodarz.getBudzet() + 200000);
+        gosc.setBudzet(gosc.getBudzet() + 200000);
+        cout << "Remis! Oba kluby dostaja po +200 000 EUR.\n";
+    }
 }

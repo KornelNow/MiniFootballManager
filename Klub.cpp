@@ -118,3 +118,12 @@ void Klub::sortujPoOcenie() {
         }
     }
 }
+
+double Klub::obliczSileDruzyny() const {
+    if (sklad.empty()) return 0.0;
+    double suma = 0.0;
+    for (int i = 0; i < getLiczbaZawodnikow(); i++) {
+        suma += sklad[i]->obliczOceneMeczowa(); // polimorfizm
+    }
+    return suma / getLiczbaZawodnikow();
+}
