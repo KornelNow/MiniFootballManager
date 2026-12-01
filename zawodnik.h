@@ -2,6 +2,7 @@
 #define ZAWODNIK_H
 
 #include <string>
+#include <iostream>
 using namespace std;
 class Zawodnik{
     private:
@@ -30,6 +31,10 @@ class Zawodnik{
         virtual double obliczWartoscRynkowa() const;
         virtual void wypisz() const;
         virtual double obliczOceneMeczowa() const;
+
+        bool operator==(const Zawodnik& inny) const;
+        bool operator<(const Zawodnik& inny) const;
 };  
 
 #endif
+ostream& operator<<(ostream& os, const Zawodnik& z);

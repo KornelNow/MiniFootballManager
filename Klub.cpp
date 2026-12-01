@@ -20,6 +20,11 @@ void Klub::setBudzet(double b) { budzet = b; }
 int Klub::getLiczbaZawodnikow() const { return (int)sklad.size(); }
 
 void Klub::dodajZawodnika(Zawodnik* z) {
+    if (maZawodnika(*z)) {
+        string nazwisko = z->getNazwisko();
+        delete z;
+        throw ZawodnikJuzWKlubieException(nazwisko);
+    }
     if (znajdzPoNumerze(z->getNumer()) != nullptr) {
         int numer = z->getNumer();
         delete z;
@@ -44,6 +49,16 @@ Zawodnik* Klub::znajdzPoNazwisku(const string& nazwisko) const {
         }
     }
     return nullptr;
+}
+Zawodnik* Klub::wyjmijZawodnika(int numer) {
+    for (int i = 0; i < getLiczbaZawodnikow(); i++) {
+        if (sklad[i]->getNumer() == numer) {
+            Zawodnik* z = sklad[i];
+            sklad.erase(sklad.begin() + i);   // bez delete
+            return z;
+        }
+    }
+    throw BrakZawodnikaException("numer " + to_string(numer));
 }
 
 void Klub::usunZawodnika(int numer) {
@@ -76,5 +91,30 @@ void Klub::wypiszSklad() const {
     for (int i = 0; i < getLiczbaZawodnikow(); i++) {
         sklad[i]->wypisz();
         cout << "\n";
+    }
+}
+
+Zawodnik* Klub::getZawodnik(int indeks) const {
+    return sklad[indeks];
+}
+
+bool Klub::maZawodnika(const Zawodnik& z) const {
+    for (int i = 0; i < getLiczbaZawodnikow(); i++) {
+        if (*sklad[i] == z) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void Klub::sortujPoOcenie() {
+    for (int i = 0; i < getLiczbaZawodnikow() - 1; i++) {
+        for (int j = 0; j < getLiczbaZawodnikow() - 1 - i; j++) {
+            if (*sklad[j] < *sklad[j + 1]) {
+                Zawodnik* temp = sklad[j];
+                sklad[j] = sklad[j + 1];
+                sklad[j + 1] = temp;
+            }
+        }
     }
 }

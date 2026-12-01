@@ -36,4 +36,23 @@ public:
         : BladProgramu("Nieprawidlowa wartosc pola '" + pole + "': " + to_string(wartosc)) {}
 };
 
+class NiewystarczajaceSrodkiException : public BladProgramu {
+public:
+    NiewystarczajaceSrodkiException(double cena, double budzet)
+        : BladProgramu("Za malo srodkow: cena " + to_string((long long)cena) +
+                       " EUR, budzet " + to_string((long long)budzet) + " EUR") {}
+};
+
+class ZaMalySkladException : public BladProgramu {
+public:
+    ZaMalySkladException(const string& klub, int minimum)
+        : BladProgramu("Klub " + klub + " nie moze oddac zawodnika (minimum " +
+                       to_string(minimum) + " zawodnikow w skladzie)") {}
+};
+
+class ZawodnikJuzWKlubieException : public BladProgramu {
+public:
+    ZawodnikJuzWKlubieException(const string& nazwisko)
+        : BladProgramu("Zawodnik " + nazwisko + " jest juz w tym klubie") {}
+};
 #endif

@@ -50,3 +50,17 @@ void Zawodnik::wypisz() const {
 double Zawodnik::obliczOceneMeczowa() const {
     return ocena;
 }
+
+bool Zawodnik::operator==(const Zawodnik& inny) const {
+    return imie == inny.imie && nazwisko == inny.nazwisko && wiek == inny.wiek;
+}
+
+bool Zawodnik::operator<(const Zawodnik& inny) const {
+    return obliczOceneMeczowa() < inny.obliczOceneMeczowa();
+}
+
+ostream& operator<<(ostream& os, const Zawodnik& z) {
+    os << "#" << z.getNumer() << " " << z.getImie() << " " << z.getNazwisko()
+       << " (ocena meczowa: " << z.obliczOceneMeczowa() << ")";
+    return os;
+}

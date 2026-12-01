@@ -30,9 +30,14 @@ public:
     void usunZawodnika(int numer);
     Zawodnik* znajdzPoNumerze(int numer) const;
     Zawodnik* znajdzPoNazwisku(const string& nazwisko) const;
+    Zawodnik* wyjmijZawodnika(int numer);
     void zmienNumer(int staryNumer, int nowyNumer);
 
     void wypiszSklad() const;
+
+    Zawodnik* getZawodnik(int indeks) const;
+    bool maZawodnika(const Zawodnik& z) const;
+    void sortujPoOcenie();
 };
 
 #endif
